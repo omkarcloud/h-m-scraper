@@ -1,0 +1,12 @@
+services:
+  h-m-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # No proxy is needed: H&M answers your own connection. Only on a cloud
+      # server, where H&M's bot protection can refuse the reviews, set a
+      # datacenter proxy:
+      # - H_M_PROXY=http://user:pass@host:port
